@@ -1,48 +1,56 @@
 import './App.css'
+import teamdata from './data/CollegeBasketballTeams.json'
 
-const bandNames = [
-  {
-    name: "Dire Straits", 
-    members: "Mark Knopfler, David Knopfler, John Illsley, Pick Withers", 
-    formed: 1977},
-  {
-    name: 'R.E.M', 
-    members: "Michael Stipe, Peter Buck, Mike Mills, Bill Berry", 
-    formed: 1980},
-  {
-    name: "Collective Soul", 
-    members: "Ed Roland, Dean Roland, David Neal, Ross Childress, Shane Evans", 
-    formed: 1992},
-    {
-      name: "Traffic",
-      members: "Steve Windwood, Jim Capaldi, Chris Wood, Dave Mason",
-      formed: 1967
-    }
-];
+// const bandNames = [
+//   {
+//     name: "Dire Straits", 
+//     members: "Mark Knopfler, David Knopfler, John Illsley, Pick Withers", 
+//     formed: 1977},
+//   {
+//     name: 'R.E.M', 
+//     members: "Michael Stipe, Peter Buck, Mike Mills, Bill Berry", 
+//     formed: 1980},
+//   {
+//     name: "Collective Soul", 
+//     members: "Ed Roland, Dean Roland, David Neal, Ross Childress, Shane Evans", 
+//     formed: 1992},
+//     {
+//       name: "Traffic",
+//       members: "Steve Windwood, Jim Capaldi, Chris Wood, Dave Mason",
+//       formed: 1967
+//     }
+// ];
 
 function Welcome(){
-  return <h1>Criminally Underrated Bands</h1>
+  return (
+    <>
+    <h1>College Basketball Teams</h1>
+    <p>Here is a list of all the college basketball teams, their mascots, and their locations.</p>
+    </>
+
+  )
 }
 
-function Band({name, members, formed}: {name: string; members: string; formed: number})
+function Team({school, name, city, state}: {school:string; name: string; city: string; state: string})
 {
   return(
     <>
-    <img src="" alt="" />
-    <h2>{name}</h2>
-    <h3>Original Members: {members}</h3>
-    <h3>Formed: {formed}</h3>
+    <h2>{school}</h2>
+    <h3>{name}</h3>
+    <h3>Location: {city}, {state}</h3>
+    <hr/>
+    <br />
     </>
   )
 }
 
-function BandList()
+function TeamList()
 {
   return(
     <>
     {
-      bandNames.map((singleBand) => (
-        <Band {...singleBand} />
+      teamdata.teams.map((singleTeam) => (
+        <Team {...singleTeam} />
       ))
     }
     </>
@@ -53,7 +61,8 @@ function App() {
   return (
     <>
     <Welcome />
-      <BandList />
+    <br />
+      <TeamList />
     </>
   )
 }
